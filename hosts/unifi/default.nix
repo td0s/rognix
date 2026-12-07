@@ -37,8 +37,19 @@ in
     # 6789 (speed test) and 1900/udp (L2 discovery).
     openFirewall = true;
   };
-  # Web UI: https://unifi.lan:8443 (or the Pi's IP).
+  # Web UI: https://unifi.local:8443 (or the Pi's IP).
   networking.firewall.allowedTCPPorts = [ 8443 ];
+
+  # Announce the Pi as unifi.local over mDNS.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      addresses = true;
+    };
+  };
 
   zramSwap.enable = true;
   documentation.enable = false;
