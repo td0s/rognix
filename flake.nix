@@ -37,6 +37,18 @@
         ];
       };
 
+      # Raspberry Pi 5: UniFi Network controller (4K-page kernel; MongoDB's
+      # allocator misbehaves on the Pi 5's optional 16K-page kernel).
+      # SD image: nix build .#nixosConfigurations.unifi.config.system.build.sdImage
+      nixosConfigurations.unifi = nixos-raspberrypi.lib.nixosSystem {
+        specialArgs = inputs;
+        modules = [
+          nixos-raspberrypi.nixosModules.raspberry-pi-5.base
+          nixos-raspberrypi.nixosModules.sd-image
+          ./hosts/unifi
+        ];
+      };
+
       templates.android-app = {
         path = ./templates/android-app;
         description = "Android app devShell (SDK 35, emulator, x86_64 system image)";
